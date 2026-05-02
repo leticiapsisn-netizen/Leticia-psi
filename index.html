@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leticia Souza · Psicóloga</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --bg2: #f0ede6;
+    --white: #fdfcfa;
+    --green: #6b8f71;
+    --green-light: #a8c5ac;
+    --green-pale: #e8f0e9;
+    --stone: #c4bdb2;
+    --dark: #2c2a26;
+    --text: #4a4740;
+    --muted: #8a8580;
+    --border: #ddd8d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Jost', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(107,143,113,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 10%, rgba(107,143,113,0.07) 0%, transparent 60%);
+  }
+
+  /* Símbolo ψ decorativo grande */
+  .hero-psi-bg {
+    position: absolute;
+    font-size: 340px;
+    color: rgba(107,143,113,0.06);
+    font-family: 'Cormorant Garamond', serif;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(107,143,113,0.15);
+    border: 1px solid rgba(107,143,113,0.35);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 28px;
+  }
+
+  .hero-badge .psi-small {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--green-light);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 10vw, 62px);
+    font-weight: 300;
+    color: #f7f5f0;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+
+  .hero-crp {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 28px;
+    opacity: 0.7;
+  }
+
+  .hero-tagline {
+    font-size: 15px;
+    font-weight: 300;
+    color: #c0bdb8;
+    line-height: 1.7;
+    max-width: 380px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-tagline em {
+    color: var(--green-light);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: background 0.25s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: #5a7a60; transform: translateY(-2px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #d0cdc8;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 400;
+    transition: border-color 0.25s, color 0.25s, transform 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--green-light); color: var(--green-light); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--stone);
+    opacity: 0.5;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--green-light), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.1); }
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 56px 0 0;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .section-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--green-pale);
+    border: 1px solid rgba(107,143,113,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  /* ── SOBRE ── */
+  .sobre-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 30px 28px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sobre-card::before {
+    content: 'ψ';
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: rgba(107,143,113,0.07);
+    line-height: 1;
+  }
+
+  .sobre-card p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sobre-card p em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--green);
+    font-size: 17px;
+  }
+
+  /* ── ABORDAGEM ── */
+  .abordagem-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green-pale);
+    border: 1px solid rgba(107,143,113,0.3);
+    border-radius: 50px;
+    padding: 10px 20px;
+    margin-top: 18px;
+  }
+
+  .abordagem-badge span {
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .abordagem-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  /* ── FORMAÇÃO ── */
+  .formacao-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .formacao-item {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .formacao-item:hover {
+    border-color: var(--green-light);
+    transform: translateX(4px);
+  }
+
+  .formacao-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .formacao-dot.outline {
+    background: transparent;
+    border: 2px solid var(--green-light);
+  }
+
+  .formacao-info {}
+
+  .formacao-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+
+  .formacao-inst {
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .formacao-status {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--bg2);
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .formacao-status.em-curso {
+    color: var(--green);
+    background: var(--green-pale);
+  }
+
+  /* ── ATUAÇÃO ── */
+  .atuacao-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .atuacao-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 18px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .atuacao-card:hover {
+    border-color: var(--green-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(107,143,113,0.12);
+  }
+
+  .atuacao-card:first-child {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #2c2a26, #383530);
+    border-color: transparent;
+  }
+
+  .atuacao-card:first-child .atuacao-nome {
+    color: var(--green-light);
+  }
+
+  .atuacao-card:first-child .atuacao-desc {
+    color: #b0ada8;
+  }
+
+  .atuacao-emoji {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .atuacao-nome {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .atuacao-desc {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* ── PÚBLICO ── */
+  .publico-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .publico-tag {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 9px 18px;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .publico-tag .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 52px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--green-light);
+  }
+
+  /* ── CONTATO ── */
+  .contato-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .contato-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 22px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .contato-link:hover {
+    border-color: var(--green-light);
+    transform: translateX(4px);
+    box-shadow: 0 4px 20px rgba(107,143,113,0.1);
+  }
+
+  .contato-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .contato-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .contato-valor {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--dark);
+    text-align: center;
+    padding: 36px 20px;
+    margin-top: 60px;
+  }
+
+  .footer-psi {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: rgba(107,143,113,0.3);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: var(--stone);
+    opacity: 0.5;
+    letter-spacing: 1.5px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-psi-bg">ψ</div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="psi-small">ψ</span>
+      Psicóloga · Neuropsicóloga
+    </div>
+    <h1>Leticia <em>Souza</em></h1>
+    <div class="hero-crp">CRP 11/21760</div>
+    <p class="hero-tagline">
+      Cuidando do desenvolvimento e da saúde mental de<br>
+      <em>crianças e adolescentes</em><br>
+      com escuta acolhedora e olhar científico.
+    </p>
+    <div class="hero-cta">
+      <a href="https://wa.me/5585853947070" class="btn-primary">
+        📲 Entrar em contato
+      </a>
+      <a href="https://instagram.com/leticiapsisn" class="btn-ghost">
+        ✦ @leticiapsisn
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Saiba mais</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SOBRE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon">ψ</div>
+      <div>
+        <div class="section-label">Quem sou eu</div>
+        <div class="section-title">Sobre mim</div>
+      </div>
+    </div>
+
+    <div class="sobre-card">
+      <p>
+        Olá! Sou <em>Leticia Souza</em>, psicóloga e neuropsicóloga com atuação
+        voltada ao universo escolar e ao desenvolvimento infantojuvenil.
+        Acredito que cada criança e adolescente carrega uma história única,
+        e é com essa escuta cuidadosa e acolhedora que conduzo meu trabalho —
+        unindo o rigor científico da neuropsicologia ao afeto que o cuidado humano exige.
+        Minha abordagem é fundamentada na <em>psicanálise</em>, valorizando
+        a subjetividade de cada sujeito em seu processo de desenvolvimento.
+      </p>
+      <div class="abordagem-badge">
+        <div class="dot"></div>
+        <span>Abordagem Psicanalítica</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><span>ψ</span></div>
+
+  <!-- FORMAÇÃO -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon">✦</div>
+      <div>
+        <div class="section-label">Trajetória acadêmica</div>
+        <div class="section-title">Formação</div>
+      </div>
+    </div>
+
+    <div class="formacao-list">
+
+      <div class="formacao-item">
+        <div class="formacao-dot"></div>
+        <div class="formacao-info">
+          <div class="formacao-titulo">Graduação em Psicologia</div>
+          <div class="formacao-inst">Universidade de Fortaleza — UNIFOR</div>
+          <span class="formacao-status">Concluído</span>
+        </div>
+      </div>
+
+      <div class="formacao-item">
+        <div class="formacao-dot"></div>
+        <div class="formacao-info">
+          <div class="formacao-titulo">Pós-graduação em Neuropsicologia</div>
+          <div class="formacao-inst">Universidade de Fortaleza — UNIFOR</div>
+          <span class="formacao-status">Concluído</span>
+        </div>
+      </div>
+
+      <div class="formacao-item">
+        <div class="formacao-dot outline"></div>
+        <div class="formacao-info">
+          <div class="formacao-titulo">Pós-graduação em Psicologia Escolar e Desenvolvimento da Infância e Adolescência</div>
+          <div class="formacao-inst">Em curso</div>
+          <span class="formacao-status em-curso">Em andamento</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"><span>ψ</span></div>
+
+  <!-- ATUAÇÃO -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon">◇</div>
+      <div>
+        <div class="section-label">O que faço</div>
+        <div class="section-title">Áreas de Atuação</div>
+      </div>
+    </div>
+
+    <div class="atuacao-grid">
+
+      <div class="atuacao-card">
+        <div class="atuacao-emoji">🧠</div>
+        <div class="atuacao-nome">Avaliação Neuropsicológica</div>
+        <div class="atuacao-desc">Avaliação especializada em crianças e adolescentes, com elaboração de laudos e relatórios técnicos detalhados</div>
+      </div>
+
+      <div class="atuacao-card">
+        <div class="atuacao-emoji">🏫</div>
+        <div class="atuacao-nome">Psicologia Escolar</div>
+        <div class="atuacao-desc">Atuação no contexto educacional com suporte ao desenvolvimento e aprendizagem</div>
+      </div>
+
+    </div>
+
+    <div class="publico-row">
+      <div class="publico-tag"><div class="dot"></div> Crianças</div>
+      <div class="publico-tag"><div class="dot"></div> Adolescentes</div>
+      <div class="publico-tag"><div class="dot"></div> Contexto Escolar</div>
+    </div>
+  </div>
+
+  <div class="divider"><span>ψ</span></div>
+
+  <!-- CONTATO -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon">✉</div>
+      <div>
+        <div class="section-label">Vamos conversar?</div>
+        <div class="section-title">Contato</div>
+      </div>
+    </div>
+
+    <div class="contato-cards">
+
+      <a href="https://wa.me/5585853947070" class="contato-link">
+        <div class="contato-icon">📲</div>
+        <div>
+          <div class="contato-label">WhatsApp</div>
+          <div class="contato-valor">(85) 8539-4707</div>
+        </div>
+      </a>
+
+      <a href="https://instagram.com/leticiapsisn" class="contato-link">
+        <div class="contato-icon">📸</div>
+        <div>
+          <div class="contato-label">Instagram</div>
+          <div class="contato-valor">@leticiapsisn</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-psi">ψ</div>
+  <p>Leticia Souza · CRP 11/21760 · Psicóloga & Neuropsicóloga</p>
+</div>
+
+</body>
+</html>
